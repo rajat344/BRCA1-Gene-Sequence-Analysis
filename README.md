@@ -1,93 +1,135 @@
-# 🧬 BRCA1 Gene Sequence Analysis
+# BRCA1 Sequence Analysis
 
-A Python-based bioinformatics project for analyzing the human **BRCA1 gene sequence** and comparing its sequence characteristics with **TP53** and **INS**.
+A Python and Biopython project exploring the human **BRCA1 reference transcript** through sequence retrieval, nucleotide composition, GC-content analysis, transcription, and comparative sequence analysis.
 
-## 📌 Project Overview
+> **Project status:** Initial sequence-analysis version. The current reference is an mRNA transcript, not the full genomic BRCA1 locus. Protein-level interpretation and coding-sequence validation are planned improvements.
 
-This project uses computational methods to analyze the human **BRCA1 gene** at the nucleotide and protein sequence level.
+## Overview
 
-The analysis focuses on:
+BRCA1 (*BRCA1 DNA repair associated*) encodes a protein involved in maintaining genome stability, including DNA-damage repair. This project uses a public NCBI reference sequence to practise reproducible, code-based analysis of a biologically important human transcript.
 
-- Retrieving and analyzing a BRCA1 reference transcript
-- Examining DNA sequence characteristics
-- Transcribing DNA into RNA
-- Translating the nucleotide sequence into a protein sequence
-- Calculating nucleotide composition and GC content
-- Visualizing GC-content variation across the sequence
-- Comparing BRCA1 with TP53 and INS based on sequence length and GC content
+### Current analysis
 
-## 🧬 BRCA1 Sequence Analysis
+- Retrieve a BRCA1 reference transcript from NCBI using Biopython Entrez.
+- Parse the FASTA record and inspect its sequence metadata.
+- Calculate sequence length and nucleotide composition.
+- Calculate overall GC content.
+- Transcribe the nucleotide sequence to RNA.
+- Generate basic sequence visualizations.
+- Compare sequence length and GC content across BRCA1, TP53, and INS reference sequences.
 
-The BRCA1 transcript analyzed in this project is:
+## Reference sequence
 
-**NCBI Accession:** `NM_007294.4`
+| Field | Value |
+|---|---|
+| Gene | BRCA1 |
+| Organism | *Homo sapiens* |
+| NCBI accession | `NM_007294.4` |
+| Record type | RefSeq mRNA, transcript variant 1 |
+| Reported transcript length | 7,088 nt |
+| Reported GC content | 41.77% |
 
-**Description:** Homo sapiens BRCA1 DNA repair associated (BRCA1), transcript variant 1, mRNA
+The reported length and GC content above are the values in the project's existing analysis report. They should be regenerated from the exact accession version when the workflow is rerun.
 
-### Analysis Performed
+## Selected output
 
-- DNA sequence retrieval
-- DNA sequence length calculation
-- Nucleotide composition analysis
-- GC content calculation
-- DNA → RNA transcription
-- DNA → protein translation
-- Sequence visualization
+The repository currently contains a comparison plot for the three reference sequences:
 
-### Key Result
+![Comparison of BRCA1, TP53 and INS sequence characteristics](gene_comparison.png)
 
-| Feature | BRCA1 |
-|---|---:|
-| Accession | NM_007294.4 |
-| Sequence length | 7088 bp |
-| GC content | 41.77% |
+The existing comparison report records the following values:
 
-The analyzed BRCA1 sequence contains **7088 base pairs** with a GC content of **41.77%**.
-
-## 📊 Gene Comparison
-
-BRCA1 was compared with **TP53** and **INS** to examine differences in sequence length and GC content.
-
-| Gene | Length | GC Content |
+| Reference | Reported length | Reported GC content |
 |---|---:|---:|
-| BRCA1 | 7088 bp | 41.77% |
-| TP53 | 2512 bp | 53.38% |
-| INS | 465 bp | 63.87% |
+| BRCA1 | 7,088 nt | 41.77% |
+| TP53 | 2,512 nt | 53.38% |
+| INS | 465 nt | 63.87% |
 
-The comparison shows that:
+These values describe the particular sequences used in the original notebook. A fair comparison requires documenting the accession and record type for every sequence and using consistent sequence definitions.
 
-- **BRCA1** has the longest sequence among the three.
-- **INS** has the highest GC content.
-- **TP53** has intermediate sequence length and GC content.
+## Important biological interpretation
 
-> Note: GC content is reported as a sequence characteristic. It should not by itself be interpreted as a direct measure of biological stability.
+- `NM_007294.4` is an **mRNA transcript**. Calling it the complete genomic DNA sequence of BRCA1 would be incorrect.
+- GC content is a sequence-composition statistic. It does **not** establish that one gene or transcript is “more stable” than another.
+- Translating an entire mRNA record is not a valid substitute for translating its annotated coding sequence (CDS). The current notebook's direct whole-record translation should be treated as an exploratory demonstration, not a validated BRCA1 protein result.
+- A transcript-level comparison is not automatically comparable to a genomic-locus comparison. Sequence type and accession versions must be recorded.
 
-## 📈 Visualization
+These distinctions are important because the goal is biological accuracy, not just producing plots.
 
-The project includes a comparative visualization of:
-
-- GC content
-- Gene length
-- GC content vs. sequence length
-
-![Human Gene Comparison](gene_comparison.png)
-
-## 🛠️ Tools & Technologies
-
-- **Python**
-- **Jupyter Notebook**
-- **Biopython**
-- Sequence analysis
-- Data visualization
-
-## 📁 Project Structure
+## Repository contents
 
 ```text
-BRCA1-Gene-Analysis/
-│
-├── BRCA1_Gene_Analysis.ipynb
+BRCA1-Gene-Sequence-Analysis/
+├── _BRCA1_Gene_Analysis.ipynb
 ├── Gene_Comparison.ipynb
 ├── BRCA1_analysis_report.txt
 ├── gene_comparison_report.txt
 ├── gene_comparison.png
 └── README.md
+```
+
+## Tools
+
+- Python
+- Biopython
+- Jupyter Notebook
+- Matplotlib
+
+## Run the notebooks
+
+Clone the repository:
+
+```bash
+git clone https://github.com/rajat344/BRCA1-Gene-Sequence-Analysis.git
+cd BRCA1-Gene-Sequence-Analysis
+```
+
+Create and activate a virtual environment, then install the dependencies:
+
+```bash
+python -m venv .venv
+```
+
+Windows PowerShell:
+
+```powershell
+.venv\\Scripts\\Activate.ps1
+```
+
+Install packages:
+
+```bash
+python -m pip install biopython matplotlib jupyter
+```
+
+Launch Jupyter:
+
+```bash
+jupyter notebook
+```
+
+Open `_BRCA1_Gene_Analysis.ipynb` or `Gene_Comparison.ipynb` and run the cells in order.
+
+The BRCA1 notebook uses NCBI Entrez. Before making repeated requests, configure a valid contact email in the notebook's Entrez setup cell and follow NCBI's usage guidelines.
+
+## Planned improvements
+
+The next development steps are:
+
+1. Fetch and save versioned reference records with accession metadata.
+2. Extract the annotated BRCA1 CDS and translate only the correct coding region.
+3. Validate the translated protein against the NCBI protein reference.
+4. Record accessions and sequence types for TP53 and INS before comparing them.
+5. Move reusable analysis into Python scripts and add input checks and tests.
+6. Add a reproducible environment file and update the reports from fresh runs.
+
+## Data source
+
+- [NCBI Nucleotide — NM_007294.4](https://www.ncbi.nlm.nih.gov/nuccore/NM_007294.4)
+- [NCBI Gene — BRCA1 (672)](https://www.ncbi.nlm.nih.gov/gene/672)
+
+## Author
+
+**Rajat Kandpal**  
+B.Tech Biotechnology — Computational Biotechnology
+
