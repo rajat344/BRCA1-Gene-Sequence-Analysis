@@ -1,19 +1,21 @@
-Gene Comparison Report
-------------------------------
+REFSEQ TRANSCRIPT COMPARISON
+============================
+
+The values below are historical outputs from the original comparison notebook.
+They have not yet been regenerated using the revised accession-versioned workflow.
 
 BRCA1
-  Length : 7088 bp
-  GC%    : 41.77%
-  DNA    : GCTGAGACTTCCTGGACGGGGGACAGGCTGTGGGGTTTCTCAGATAACTG
+  Historical length: 7,088 nt
+  Historical GC content: 41.77%
 
 TP53
-  Length : 2512 bp
-  GC%    : 53.38%
-  DNA    : CTCAAAAGTCTAGAGCCACCGTCCAGGGAGCAGGTAGCTGCTGGGCTCCG
+  Historical length: 2,512 nt
+  Historical GC content: 53.38%
 
 INS
-  Length : 465 bp
-  GC%    : 63.87%
-  DNA    : AGCCCTCCAGGACAGGCTGCATCAGAAGAGGCCATCAAGCAGATCACTGT
+  Historical length: 465 nt
+  Historical GC content: 63.87%
 
-Most stable: INS (63.9%)
+Interpretation:
+These are sequence-composition measurements only. GC content is not a direct measure of biological stability.
+For a fresh comparison, rerun Gene_Comparison.ipynb. The notebook records the RefSeq accessions and record descriptions used.
