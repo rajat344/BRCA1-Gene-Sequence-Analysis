@@ -1,15 +1,15 @@
-BRCA1 GENE ANALYSIS REPORT
-============================================================
-Gene ID      : NM_007294.4
-Description  : NM_007294.4 Homo sapiens BRCA1 DNA repair associated (BRCA1), transcript variant 1, mRNA
-DNA Length   : 7088 base pairs
-GC Content   : 41.77%
+BRCA1 REFERENCE TRANSCRIPT REPORT
+=================================
 
-DNA Sequence (first 100):
-GCTGAGACTTCCTGGACGGGGGACAGGCTGTGGGGTTTCTCAGATAACTGGGCCCCTGCGCTCAGGAGGCCTTCACCCTCTGCTCTGGGTAAAGTTCATT
+Reference accession: NM_007294.4
+Record type: Homo sapiens BRCA1 transcript variant 1, mRNA
 
-RNA Sequence (first 100):
-GCUGAGACUUCCUGGACGGGGGACAGGCUGUGGGGUUUCUCAGAUAACUGGGCCCCUGCGCUCAGGAGGCCUUCACCCUCUGCUCUGGGUAAAGUUCAUU
+Historical values from the original notebook:
+Transcript length: 7,088 nt
+GC content: 41.77%
 
-Protein Sequence (first 50):
-AETSWTGDRLWGFSDNWAPALRRPSPSALGKVHWNRKKWIYLLFALKKYK
+IMPORTANT:
+These are previously saved observations, not a freshly regenerated result from the revised notebook.
+The sequence is an mRNA transcript, not the complete genomic BRCA1 locus.
+The original notebook translated the entire transcript. The revised notebook now extracts the annotated CDS before translation.
+Rerun _BRCA1_Gene_Analysis.ipynb to regenerate this report and its plot using the current NCBI record.
