@@ -51,7 +51,7 @@ These values describe the particular sequences used in the original notebook. A 
 
 - `NM_007294.4` is an **mRNA transcript**. Calling it the complete genomic DNA sequence of BRCA1 would be incorrect.
 - GC content is a sequence-composition statistic. It does **not** establish that one gene or transcript is “more stable” than another.
-- Translating an entire mRNA record is not a valid substitute for translating its annotated coding sequence (CDS). The current notebook's direct whole-record translation should be treated as an exploratory demonstration, not a validated BRCA1 protein result.
+- Translating an entire mRNA record is not a valid substitute for translating its annotated coding sequence (CDS). The BRCA1 notebook now extracts the annotated CDS feature before translation. A reusable CDS extraction helper is also available in `src/sequence_analysis.py`.
 - A transcript-level comparison is not automatically comparable to a genomic-locus comparison. Sequence type and accession versions must be recorded.
 
 These distinctions are important because the goal is biological accuracy, not just producing plots.
@@ -60,8 +60,19 @@ These distinctions are important because the goal is biological accuracy, not ju
 
 ```text
 BRCA1-Gene-Sequence-Analysis/
+├── .github/
+│   └── workflows/
+│       └── checks.yml
+├── src/
+│   ├── __init__.py
+│   └── sequence_analysis.py
+├── tests/
+│   └── test_sequence_analysis.py
 ├── _BRCA1_Gene_Analysis.ipynb
 ├── Gene_Comparison.ipynb
+├── analysis_report.md
+├── requirements.txt
+├── .gitignore
 ├── BRCA1_analysis_report.txt
 ├── gene_comparison_report.txt
 ├── gene_comparison.png
@@ -112,16 +123,20 @@ Open `_BRCA1_Gene_Analysis.ipynb` or `Gene_Comparison.ipynb` and run the cells i
 
 The BRCA1 notebook uses NCBI Entrez. Before making repeated requests, configure a valid contact email in the notebook's Entrez setup cell and follow NCBI's usage guidelines.
 
-## Planned improvements
+## Code organisation and checks
 
-The next development steps are:
+Reusable sequence calculations and CDS extraction helpers are in `src/sequence_analysis.py`. Basic unit tests are in `tests/test_sequence_analysis.py`.
 
-1. Fetch and save versioned reference records with accession metadata.
-2. Extract the annotated BRCA1 CDS and translate only the correct coding region.
-3. Validate the translated protein against the NCBI protein reference.
-4. Record accessions and sequence types for TP53 and INS before comparing them.
-5. Move reusable analysis into Python scripts and add input checks and tests.
-6. Add a reproducible environment file and update the reports from fresh runs.
+Install the dependencies and run the tests:
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions runs syntax checks and unit tests on pushes and pull requests to `main`.
+
+The notebooks remain the primary walkthroughs for this introductory project. The helper module and tests support the notebook work without changing the project's basic scope.
 
 ## Data source
 
