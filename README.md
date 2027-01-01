@@ -2,7 +2,7 @@
 
 A Python and Biopython project exploring the human **BRCA1 reference transcript** through sequence retrieval, nucleotide composition, GC-content analysis, transcription, and comparative sequence analysis.
 
-> **Project status:** Initial sequence-analysis version. The current reference is an mRNA transcript, not the full genomic BRCA1 locus. Protein-level interpretation and coding-sequence validation are planned improvements.
+> **Project status:** Introductory sequence-analysis project. The current reference is an mRNA transcript, not the full genomic BRCA1 locus. The notebook now extracts the annotated CDS before translation; detailed protein interpretation is outside this project's scope.
 
 ## Overview
 
