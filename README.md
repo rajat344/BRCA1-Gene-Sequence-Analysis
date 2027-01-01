@@ -110,7 +110,8 @@ Windows PowerShell:
 Install packages:
 
 ```bash
-python -m pip install biopython matplotlib jupyter
+python -m pip install -r requirements.txt
+python -m pip install jupyter
 ```
 
 Launch Jupyter:
